@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AWS SAA-C03 Study Guide</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #1a1a1a; }
+
+header {
+  background: linear-gradient(135deg, #232f3e, #ff9900);
+  color: white; padding: 24px 32px;
+}
+header h1 { font-size: 26px; font-weight: 800; }
+header p { font-size: 14px; opacity: 0.85; margin-top: 6px; }
+
+.tabs {
+  background: #232f3e; display: flex; flex-wrap: wrap;
+  padding: 0 32px; position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.tab {
+  padding: 14px 20px; color: #aaa; cursor: pointer;
+  font-size: 13px; font-weight: 600; border-bottom: 3px solid transparent;
+  transition: all 0.2s; white-space: nowrap;
+}
+.tab:hover { color: white; }
+.tab.active { color: #ff9900; border-bottom-color: #ff9900; }
+
+.content { display: none; max-width: 1100px; margin: 24px auto; padding: 0 16px 40px; }
+.content.active { display: block; }
+
+/* Service Cards */
+.service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+.service-card {
+  background: white; border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  overflow: hidden;
+}
+.service-header {
+  padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+}
+.service-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.service-title { font-size: 16px; font-weight: 700; }
+.service-subtitle { font-size: 12px; color: #666; margin-top: 2px; }
+.service-body { padding: 0 20px 20px; }
+
+.tag {
+  display: inline-block; border-radius: 4px; padding: 2px 8px;
+  font-size: 11px; font-weight: 600; margin: 2px 2px 6px 0;
+}
+.tag-blue { background: #e8f4fd; color: #0073bb; }
+.tag-green { background: #d4edda; color: #28a745; }
+.tag-orange { background: #fff3cd; color: #856404; }
+.tag-red { background: #f8d7da; color: #dc3545; }
+.tag-purple { background: #e8d5f5; color: #6f42c1; }
+
+.info-row { display: flex; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+.info-label { font-weight: 600; color: #232f3e; min-width: 100px; }
+.info-val { color: #444; flex: 1; }
+
+.divider { border: none; border-top: 1px solid #f0f0f0; margin: 12px 0; }
+
+.bullet-list { list-style: none; padding: 0; }
+.bullet-list li { padding: 4px 0; padding-left: 16px; position: relative; font-size: 13px; color: #444; }
+.bullet-list li::before { content: "→"; position: absolute; left: 0; color: #ff9900; font-weight: bold; }
+
+.code-block {
+  background: #1e2a3a; color: #e8f4fd; border-radius: 8px;
+  padding: 14px 16px; font-family: 'Courier New', monospace;
+  font-size: 12px; line-height: 1.6; overflow-x: auto; margin: 10px 0;
+}
+.code-block .comment { color: #7ec8e3; }
+.code-block .keyword { color: #ff9900; }
+.code-block .string { color: #98c379; }
+
+/* Comparison Tables */
+.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+.compare-table th { background: #232f3e; color: white; padding: 10px 14px; text-align: left; }
+.compare-table td { padding: 9px 14px; border-bottom: 1px solid #f0f0f0; }
+.compare-table tr:nth-child(even) td { background: #f8f9fa; }
+.compare-table tr:hover td { background: #fff3cd; }
+
+/* Decision Tree */
+.decision-tree { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); margin-bottom: 20px; }
+.decision-tree h3 { font-size: 16px; font-weight: 700; color: #232f3e; margin-bottom: 16px; }
+.dt-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.dt-item:last-child { border-bottom: none; }
+.dt-condition { background: #e8f4fd; color: #0073bb; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; min-width: 200px; }
+.dt-answer { background: #d4edda; color: #28a745; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 700; }
+
+/* Cheat Sheet */
+.cheat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.cheat-card { background: white; border-radius: 10px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+.cheat-card h4 { font-size: 14px; font-weight: 700; color: #232f3e; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid #ff9900; }
+.cheat-item { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f5f5f5; font-size: 12px; }
+.cheat-key { color: #555; }
+.cheat-val { font-weight: 600; color: #232f3e; text-align: right; max-width: 160px; }
+
+/* Section headers */
+.section-title { font-size: 20px; font-weight: 800; color: #232f3e; margin: 0 0 6px; }
+.section-sub { font-size: 14px; color: #666; margin-bottom: 20px; }
+
+/* Alert boxes */
+.alert { border-radius: 8px; padding: 14px 16px; margin: 12px 0; font-size: 13px; }
+.alert-tip { background: #d4edda; border-left: 4px solid #28a745; color: #1a5c2a; }
+.alert-warn { background: #fff3cd; border-left: 4px solid #ff9900; color: #856404; }
+.alert-info { background: #e8f4fd; border-left: 4px solid #0073bb; color: #004a7c; }
+
+.scenario-card {
+  background: white; border-radius: 10px; padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 16px;
+}
+.scenario-q { font-weight: 600; font-size: 14px; color: #232f3e; margin-bottom: 10px; }
+.scenario-a { font-size: 13px; color: #333; padding: 10px 14px; background: #f8f9fa; border-radius: 6px; border-left: 3px solid #ff9900; }
+
+@media (max-width: 768px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .cheat-grid { grid-template-columns: 1fr; }
+  .tabs { padding: 0 12px; }
+  .tab { padding: 12px 10px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>☁️ AWS SAA-C03 Complete Study Guide</h1>
+  <p>Services Setup · Configuration · Key Concepts · Decision Trees · Cheat Sheets</p>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('compute')">💻 Compute</div>
+  <div class="tab" onclick="showTab('storage')">🗄️ Storage</div>
+  <div class="tab" onclick="showTab('database')">🛢️ Databases</div>
+  <div class="tab" onclick="showTab('network')">🌐 Networking</div>
+  <div class="tab" onclick="showTab('security')">🔐 Security</div>
+  <div class="tab" onclick="showTab('messaging')">📨 Messaging</div>
+  <div class="tab" onclick="showTab('decision')">🧭 Decision Trees</div>
+  <div class="tab" onclick="showTab('cheatsheet')">📋 Cheat Sheet</div>
+  <div class="tab" onclick="showTab('scenarios')">🎯 Exam Scenarios</div>
+</div>
+
+<!-- ===================== COMPUTE ===================== -->
+<div id="compute" class="content active">
+  <p class="section-title">Compute Services</p>
+  <p class="section-sub">EC2, Lambda, ECS, Auto Scaling — the backbone of AWS compute</p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="service-header" style="background:#fef9ec">
+        <div class="service-icon" style="background:#ff9900">💻</div>
+        <div><div class="service-title">Amazon EC2</div><div class="service-subtitle">Elastic Compute Cloud</div></div>
+      </div>
+      <div class="service-body">
+        <span class="tag tag-blue">IaaS</span><span class="tag tag-orange">Core Service</span>
+        <div class="info-row"><span class="info-label">What it is:</span><span class="info-val">Virtual servers in the cloud with full OS control</span></div>
+        <div class="info-row"><span class="info-label">Use when:</span><span class="info-val">Full control needed, legacy apps, long-running processes</span></div>
+        <hr class="divider"/>
+        <strong style="font-size:13px">Purchasing Options:</strong>
+        <table class="compare-table" style="margin-top:8px">
+          <tr><th>Type</th><th>Savings</th><th>Best For</th></tr>
+          <tr><td>On-Demand</td><td>0%</td><td>Short-term, unpredictable</td></tr>
+          <tr><td>Reserved 1yr</td><td>~40%</td><td>Steady state, known</td></tr>
+          <tr><td>Reserved 3yr All Upfront</td><td>~72%</td><td>Long-term stable workloads</td></tr>
+          <tr><td>Spot</td><td>~90%</td><td>Fault-tolerant, batch, interruptible</td></tr>
+          <tr><td>Savings Plans</td><td>~66%</td><td>Flexible compute commitment</td></tr>
+          <tr><td>Dedicated Host</td><td>—</td><td>Compliance, licensing</td></tr>
+        </table>
+        <div class="alert alert-tip" style="margin-top:10px">✅ Exam Tip: Spot = cheapest for fault-tolerant batch. Reserved 3yr All Upfront = cheapest for 24/7 stable workloads.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0fff4">
+        <div class="service-icon" style="background:#28a745">λ</div>
+        <div><div class="service-title">AWS Lambda</div><div class="service-subtitle">Serverless Functions</div></div>
+      </div>
+      <div class="service-body">
+        <span class="tag tag-green">Serverless</span><span class="tag tag-blue">Event-driven</span>
+        <div class="info-row"><span class="info-label">What it is:</span><span class="info-val">Run code without managing servers, pay per execution</span></div>
+        <div class="info-row"><span class="info-label">Timeout:</span><span class="info-val">Max 15 minutes per execution</span></div>
+        <div class="info-row"><span class="info-label">Memory:</span><span class="info-val">128 MB – 10 GB</span></div>
+        <div class="info-row"><span class="info-label">Triggers:</span><span class="info-val">S3, DynamoDB, SQS, SNS, API Gateway, EventBridge</span></div>
+        <hr class="divider"/>
+        <strong style="font-size:13px">Key Concepts:</strong>
+        <ul class="bullet-list">
+          <li>Cold Start: first invocation is slow (container init)</li>
+          <li>Provisioned Concurrency: pre-warms instances, eliminates cold starts</li>
+          <li>Reserved Concurrency: limits max concurrent executions</li>
+          <li>Lambda Layers: shared code/libraries across functions</li>
+          <li>Lambda@Edge: runs at CloudFront edge locations</li>
+        </ul>
+        <div class="alert alert-tip">✅ Exam Tip: Cold start issue → use Provisioned Concurrency</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0f8ff">
+        <div class="service-icon" style="background:#0073bb">⚖️</div>
+        <div><div class="service-title">Auto Scaling + ALB</div><div class="service-subtitle">Automatic scaling + Load Balancing</div></div>
+      </div>
+      <div class="service-body">
+        <span class="tag tag-blue">High Availability</span><span class="tag tag-green">Cost Optimization</span>
+        <strong style="font-size:13px">Load Balancer Types:</strong>
+        <table class="compare-table" style="margin-top:8px">
+          <tr><th>Type</th><th>Layer</th><th>Use Case</th></tr>
+          <tr><td>ALB</td><td>Layer 7 (HTTP)</td><td>Web apps, path/host routing, microservices</td></tr>
+          <tr><td>NLB</td><td>Layer 4 (TCP)</td><td>Ultra-low latency, static IP, TCP/UDP</td></tr>
+          <tr><td>CLB</td><td>Layer 4/7</td><td>Legacy, avoid for new apps</td></tr>
+          <tr><td>GWLB</td><td>Layer 3</td><td>Network appliances, firewalls</td></tr>
+        </table>
+        <hr class="divider"/>
+        <strong style="font-size:13px">Auto Scaling Policies:</strong>
+        <ul class="bullet-list">
+          <li>Target Tracking: maintain metric at target (e.g. 50% CPU)</li>
+          <li>Step Scaling: scale by steps based on alarm</li>
+          <li>Scheduled: scale at specific times</li>
+          <li>Predictive: ML-based forecasting</li>
+        </ul>
+        <div class="alert alert-tip">✅ Minimum 2 AZs for high availability with ALB</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f5f0ff">
+        <div class="service-icon" style="background:#6f42c1">🐳</div>
+        <div><div class="service-title">ECS / EKS / Fargate</div><div class="service-subtitle">Container Services</div></div>
+      </div>
+      <div class="service-body">
+        <span class="tag tag-purple">Containers</span>
+        <table class="compare-table">
+          <tr><th>Service</th><th>Description</th><th>Manages Infra?</th></tr>
+          <tr><td>ECS</td><td>AWS native container orchestration</td><td>You manage EC2</td></tr>
+          <tr><td>EKS</td><td>Managed Kubernetes</td><td>You manage EC2</td></tr>
+          <tr><td>Fargate</td><td>Serverless containers (no EC2)</td><td>AWS manages all</td></tr>
+        </table>
+        <div class="alert alert-info">ℹ️ Fargate = serverless containers. Use when you don't want to manage EC2 instances for containers.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#fff8f0">
+        <div class="service-icon" style="background:#ff9900">📦</div>
+        <div><div class="service-title">Placement Groups</div><div class="service-subtitle">EC2 Physical Placement</div></div>
+      </div>
+      <div class="service-body">
+        <table class="compare-table">
+          <tr><th>Type</th><th>Use Case</th><th>AZs</th></tr>
+          <tr><td>Cluster</td><td>Low latency HPC, high throughput</td><td>Single AZ</td></tr>
+          <tr><td>Spread</td><td>Critical instances, max isolation</td><td>Multi-AZ (max 7/AZ)</td></tr>
+          <tr><td>Partition</td><td>HDFS, Cassandra, Kafka</td><td>Multi-AZ</td></tr>
+        </table>
+        <div class="alert alert-tip">✅ HPC workloads → Cluster Placement Group + Enhanced Networking (ENA)</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== STORAGE ===================== -->
+<div id="storage" class="content">
+  <p class="section-title">Storage Services</p>
+  <p class="section-sub">S3, EBS, EFS, FSx, Glacier — choosing the right storage</p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="service-header" style="background:#fff8f0">
+        <div class="service-icon" style="background:#ff9900">🪣</div>
+        <div><div class="service-title">Amazon S3</div><div class="service-subtitle">Simple Storage Service — Object Storage</div></div>
+      </div>
+      <div class="service-body">
+        <strong style="font-size:13px">Storage Classes (cost vs access speed):</strong>
+        <table class="compare-table" style="margin-top:8px">
+          <tr><th>Class</th><th>Access</th><th>Use Case</th></tr>
+          <tr><td>Standard</td><td>Instant, ms</td><td>Frequently accessed</td></tr>
+          <tr><td>Standard-IA</td><td>Instant, ms</td><td>Infrequent access, min 30 days</td></tr>
+          <tr><td>One Zone-IA</td><td>Instant, ms</td><td>Infrequent, non-critical</td></tr>
+          <tr><td>Intelligent-Tiering</td><td>Instant, ms</td><td>Unknown access patterns</td></tr>
+          <tr><td>Glacier Instant</td><td>Instant, ms</td><td>Quarterly access, long-term</td></tr>
+          <tr><td>Glacier Flexible</td><td>Min–hrs</td><td>Archives, minutes to hours</td></tr>
+          <tr><td>Glacier Deep Archive</td><td>Hours (12hr)</td><td>7-10yr retention, cheapest</td></tr>
+        </table>
+        <hr class="divider"/>
+        <strong style="font-size:13px">Key Features:</strong>
+        <ul class="bullet-list">
+          <li>Versioning: keeps all versions, protects against deletion</li>
+          <li>MFA Delete: requires MFA to delete versions</li>
+          <li>Object Lock: WORM compliance (Governance / Compliance mode)</li>
+          <li>Pre-signed URLs: time-limited access without credentials</li>
+          <li>S3 Block Public Access: account-level public access prevention</li>
+          <li>Cross-Region Replication: copies objects to another region</li>
+          <li>Lifecycle Policies: automate transitions and deletions</li>
+        </ul>
+        <hr class="divider"/>
+        <strong style="font-size:13px">Encryption Options:</strong>
+        <table class="compare-table">
+          <tr><th>Type</th><th>Key Management</th></tr>
+          <tr><td>SSE-S3</td><td>AWS manages keys automatically</td></tr>
+          <tr><td>SSE-KMS</td><td>KMS manages keys, audit trail via CloudTrail</td></tr>
+          <tr><td>SSE-C</td><td>Customer provides and manages keys</td></tr>
+          <tr><td>Client-Side</td><td>Encrypt before uploading</td></tr>
+        </table>
+        <div class="alert alert-tip">✅ Want to manage keys yourself → SSE-C. Want audit trail → SSE-KMS. Prevent public access → Block Public Access at account level.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0f8ff">
+        <div class="service-icon" style="background:#0073bb">💾</div>
+        <div><div class="service-title">EBS vs EFS vs FSx</div><div class="service-subtitle">Block vs File Storage</div></div>
+      </div>
+      <div class="service-body">
+        <table class="compare-table">
+          <tr><th>Service</th><th>Type</th><th>Multi-Instance</th><th>Use Case</th></tr>
+          <tr><td>EBS</td><td>Block</td><td>No (1 AZ)</td><td>Single EC2, boot volumes, databases</td></tr>
+          <tr><td>EFS</td><td>File (NFS)</td><td>✅ Multi-AZ</td><td>Shared file system, Linux</td></tr>
+          <tr><td>FSx for Windows</td><td>File (SMB)</td><td>✅</td><td>Windows shared storage, AD integration</td></tr>
+          <tr><td>FSx for Lustre</td><td>File (HPC)</td><td>✅</td><td>ML training, HPC, S3 integration</td></tr>
+        </table>
+        <hr class="divider"/>
+        <strong style="font-size:13px">EBS Volume Types:</strong>
+        <ul class="bullet-list">
+          <li>gp3/gp2: General purpose SSD — most use cases</li>
+          <li>io1/io2: Provisioned IOPS SSD — databases, high IOPS</li>
+          <li>st1: Throughput HDD — big data, log processing</li>
+          <li>sc1: Cold HDD — lowest cost, infrequent access</li>
+        </ul>
+        <div class="alert alert-tip">✅ Multiple EC2 need shared storage → EFS (Linux) or FSx Windows (SMB). ML on large S3 datasets → FSx for Lustre.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f5f0ff">
+        <div class="service-icon" style="background:#6f42c1">🚚</div>
+        <div><div class="service-title">Data Transfer Services</div><div class="service-subtitle">Moving data to/from AWS</div></div>
+      </div>
+      <div class="service-body">
+        <table class="compare-table">
+          <tr><th>Service</th><th>Use Case</th><th>When</th></tr>
+          <tr><td>AWS DataSync</td><td>NFS/SMB to S3/EFS scheduled sync</td><td>Ongoing incremental transfer</td></tr>
+          <tr><td>AWS Snowball Edge</td><td>Physical device — TBs of data</td><td>&gt;10TB, slow/limited internet</td></tr>
+          <tr><td>AWS Snowmobile</td><td>Exabyte-scale truck</td><td>&gt;10PB of data</td></tr>
+          <tr><td>S3 Transfer Accel.</td><td>Fast upload via CloudFront edge</td><td>Global users uploading to S3</td></tr>
+          <tr><td>Direct Connect</td><td>Dedicated private line to AWS</td><td>Consistent, private, high bandwidth</td></tr>
+        </table>
+        <div class="alert alert-warn">⚠️ 50TB on shared 1Gbps internet → use Snowball Edge, not DataSync or Transfer Acceleration.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0fff4">
+        <div class="service-icon" style="background:#28a745">🔗</div>
+        <div><div class="service-title">Storage Gateway</div><div class="service-subtitle">Hybrid Cloud Storage</div></div>
+      </div>
+      <div class="service-body">
+        <table class="compare-table">
+          <tr><th>Type</th><th>Use Case</th></tr>
+          <tr><td>File Gateway</td><td>NFS/SMB access to S3 from on-premises</td></tr>
+          <tr><td>Volume Gateway</td><td>iSCSI block storage backed by S3</td></tr>
+          <tr><td>Tape Gateway</td><td>Virtual tape library to S3/Glacier</td></tr>
+        </table>
+        <div class="alert alert-info">ℹ️ Storage Gateway = ongoing hybrid access. DataSync = one-time or scheduled migration.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== DATABASES ===================== -->
+<div id="database" class="content">
+  <p class="section-title">Database Services</p>
+  <p class="section-sub">RDS, Aurora, DynamoDB, ElastiCache, Redshift — picking the right DB</p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="service-header" style="background:#fff8f0">
+        <div class="service-icon" style="background:#ff9900">🛢️</div>
+        <div><div class="service-title">Amazon RDS</div><div class="service-subtitle">Managed Relational Database</div></div>
+      </div>
+      <div class="service-body">
+        <span class="tag tag-blue">MySQL</span><span class="tag tag-blue">PostgreSQL</span><span class="tag tag-blue">Oracle</span><span class="tag tag-blue">SQL Server</span>
+        <div class="info-row"><span class="info-label">Multi-AZ:</span><span class="info-val">Synchronous standby replica — high availability, automatic failover (60-120s)</span></div>
+        <div class="info-row"><span class="info-label">Read Replicas:</span><span class="info-val">Asynchronous — scale READ traffic, NOT for HA failover</span></div>
+        <div class="info-row"><span class="info-label">Backups:</span><span class="info-val">Automated daily, point-in-time restore up to 35 days</span></div>
+        <hr class="divider"/>
+        <div class="alert alert-warn">⚠️ Multi-AZ = HA (not read scaling). Read Replicas = read scaling (not HA). Know this difference!</div>
+        <div class="alert alert-tip">✅ DB becomes unavailable during failure → enable Multi-AZ. Slow read queries → add Read Replicas.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0fff4">
+        <div class="service-icon" style="background:#28a745">⚡</div>
+        <div><div class="service-title">Amazon Aurora</div><div class="service-subtitle">MySQL/PostgreSQL compatible, 5x faster</div></div>
+      </div>
+      <div class="service-body">
+        <span class="tag tag-green">High Performance</span><span class="tag tag-blue">Managed</span>
+        <ul class="bullet-list">
+          <li>Up to 15 Read Replicas (RDS supports 5)</li>
+          <li>Shared storage auto-scales up to 128TB</li>
+          <li>Aurora Serverless v2: auto-scale capacity</li>
+          <li>Aurora Global Database: &lt;1 second replication to 5 regions</li>
+          <li>Reader Endpoint: load balances across all replicas</li>
+          <li>Writer Endpoint: always points to primary</li>
+        </ul>
+        <div class="alert alert-tip">✅ OLTP + high throughput + SQL = Aurora. Multi-region active-passive reads = Aurora Global Database. Multi-region active-active writes = DynamoDB Global Tables.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0f8ff">
+        <div class="service-icon" style="background:#0073bb">⚡</div>
+        <div><div class="service-title">Amazon DynamoDB</div><div class="service-subtitle">NoSQL — Serverless, ms latency at any scale</div></div>
+      </div>
+      <div class="service-body">
+        <span class="tag tag-blue">NoSQL</span><span class="tag tag-green">Serverless</span>
+        <div class="info-row"><span class="info-label">Latency:</span><span class="info-val">Single-digit milliseconds</span></div>
+        <div class="info-row"><span class="info-label">Scale:</span><span class="info-val">Millions of requests/second</span></div>
+        <div class="info-row"><span class="info-label">PITR:</span><span class="info-val">Restore to any second within 35 days</span></div>
+        <hr class="divider"/>
+        <strong style="font-size:13px">Key Features:</strong>
+        <ul class="bullet-list">
+          <li>DAX: in-memory cache, microsecond read latency</li>
+          <li>Global Tables: multi-region active-active replication</li>
+          <li>DynamoDB Streams: ordered log of item changes</li>
+          <li>TTL: auto-expire items without consuming WCU</li>
+          <li>PITR: Point-in-Time Recovery, up to 35 days</li>
+        </ul>
+        <div class="alert alert-warn">⚠️ Hot partition issue → use Write Sharding (add random suffix to partition key). DAX only helps reads, not writes.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f5f0ff">
+        <div class="service-icon" style="background:#6f42c1">🚀</div>
+        <div><div class="service-title">ElastiCache</div><div class="service-subtitle">In-Memory Caching</div></div>
+      </div>
+      <div class="service-body">
+        <table class="compare-table">
+          <tr><th>Engine</th><th>Use Case</th><th>Multi-AZ</th></tr>
+          <tr><td>Redis</td><td>Sessions, pub/sub, complex data, persistence</td><td>✅</td></tr>
+          <tr><td>Memcached</td><td>Simple cache, multi-threading</td><td>No</td></tr>
+        </table>
+        <hr class="divider"/>
+        <strong style="font-size:13px">Common Use Cases:</strong>
+        <ul class="bullet-list">
+          <li>Session store (user sessions for stateless apps)</li>
+          <li>Database query result caching</li>
+          <li>Leaderboards, real-time analytics</li>
+          <li>Rate limiting</li>
+        </ul>
+        <div class="alert alert-tip">✅ Same DB query repeated thousands of times → add ElastiCache. Session affinity with stateless app → store sessions in ElastiCache.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#fff8f0">
+        <div class="service-icon" style="background:#ff9900">📊</div>
+        <div><div class="service-title">Amazon Redshift</div><div class="service-subtitle">Data Warehouse — Columnar Analytics</div></div>
+      </div>
+      <div class="service-body">
+        <span class="tag tag-orange">OLAP</span><span class="tag tag-blue">Analytics</span>
+        <ul class="bullet-list">
+          <li>Columnar storage — fast for aggregations and analytics</li>
+          <li>Redshift Spectrum: query S3 data lake directly</li>
+          <li>Redshift Serverless: no infrastructure management</li>
+          <li>NOT for OLTP — use Aurora/RDS for that</li>
+          <li>Materialized Views for repeated queries</li>
+        </ul>
+        <div class="alert alert-info">ℹ️ Analytics on S3 without loading data → Redshift Spectrum or Amazon Athena (serverless, pay per query).</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== NETWORKING ===================== -->
+<div id="network" class="content">
+  <p class="section-title">Networking & Content Delivery</p>
+  <p class="section-sub">VPC, CloudFront, Route 53, Global Accelerator, Direct Connect</p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0f8ff">
+        <div class="service-icon" style="background:#0073bb">🌐</div>
+        <div><div class="service-title">Amazon VPC</div><div class="service-subtitle">Virtual Private Cloud</div></div>
+      </div>
+      <div class="service-body">
+        <strong style="font-size:13px">Key Components:</strong>
+        <ul class="bullet-list">
+          <li>Internet Gateway: allows public subnet internet access</li>
+          <li>NAT Gateway: outbound internet for private subnets (in public subnet, route private → NAT)</li>
+          <li>Security Groups: stateful, instance-level, allow rules only</li>
+          <li>Network ACLs: stateless, subnet-level, allow + deny rules</li>
+          <li>VPC Peering: connect 2 VPCs (no transitive routing)</li>
+          <li>Transit Gateway: hub connecting multiple VPCs/on-premises</li>
+          <li>PrivateLink (VPC Endpoint): private access to AWS services</li>
+        </ul>
+        <hr class="divider"/>
+        <strong style="font-size:13px">VPC Endpoints:</strong>
+        <table class="compare-table">
+          <tr><th>Type</th><th>Supported Services</th></tr>
+          <tr><td>Gateway Endpoint</td><td>S3 and DynamoDB only — FREE</td></tr>
+          <tr><td>Interface Endpoint</td><td>Most other AWS services — has cost</td></tr>
+        </table>
+        <div class="alert alert-tip">✅ EC2 accessing S3 with high data transfer costs → use VPC Gateway Endpoint (free, no internet traffic). Private subnet accessing internet → NAT Gateway in public subnet.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#fff8f0">
+        <div class="service-icon" style="background:#ff9900">⚡</div>
+        <div><div class="service-title">Amazon CloudFront</div><div class="service-subtitle">CDN — Global Content Delivery</div></div>
+      </div>
+      <div class="service-body">
+        <span class="tag tag-orange">CDN</span><span class="tag tag-blue">Edge Caching</span>
+        <ul class="bullet-list">
+          <li>450+ edge locations worldwide</li>
+          <li>Caches at edge → reduces origin load and latency</li>
+          <li>Cache Behaviors: different TTL/settings per path pattern</li>
+          <li>Signed URLs: restrict access to specific users</li>
+          <li>Signed Cookies: restrict access to multiple files</li>
+          <li>OAC (Origin Access Control): only CloudFront can access S3</li>
+          <li>Lambda@Edge: run functions at edge</li>
+        </ul>
+        <div class="alert alert-tip">✅ Static website on S3 + custom domain + HTTPS → S3 + CloudFront + ACM + Route 53. Dynamic API + static content → use Cache Behaviors with TTL=0 for /api/*</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0fff4">
+        <div class="service-icon" style="background:#28a745">🗺️</div>
+        <div><div class="service-title">Route 53</div><div class="service-subtitle">DNS + Health Checks + Routing Policies</div></div>
+      </div>
+      <div class="service-body">
+        <strong style="font-size:13px">Routing Policies:</strong>
+        <table class="compare-table">
+          <tr><th>Policy</th><th>Use Case</th></tr>
+          <tr><td>Simple</td><td>Single resource, no health checks</td></tr>
+          <tr><td>Weighted</td><td>A/B testing, canary deployments (e.g. 90/10 split)</td></tr>
+          <tr><td>Latency</td><td>Route to lowest latency region</td></tr>
+          <tr><td>Failover</td><td>Active-passive DR, health check based</td></tr>
+          <tr><td>Geolocation</td><td>Based on user's geographic location</td></tr>
+          <tr><td>Geoproximity</td><td>Based on location + bias shifting</td></tr>
+          <tr><td>Multi-Value</td><td>Multiple resources with health checks</td></tr>
+        </table>
+        <div class="alert alert-warn">⚠️ Route 53 Failover has DNS TTL delay (seconds to minutes). For instant failover → use AWS Global Accelerator.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f5f0ff">
+        <div class="service-icon" style="background:#6f42c1">🌍</div>
+        <div><div class="service-title">Global Accelerator vs CloudFront</div><div class="service-subtitle">Global Traffic Optimization</div></div>
+      </div>
+      <div class="service-body">
+        <table class="compare-table">
+          <tr><th>Feature</th><th>Global Accelerator</th><th>CloudFront</th></tr>
+          <tr><td>Type</td><td>Network layer (TCP/UDP)</td><td>CDN (HTTP/HTTPS)</td></tr>
+          <tr><td>Caching</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Static IP</td><td>Yes (2 Anycast IPs)</td><td>No</td></tr>
+          <tr><td>Failover</td><td>Seconds (no DNS TTL)</td><td>DNS-based</td></tr>
+          <tr><td>Best for</td><td>Non-HTTP, gaming, IoT, instant failover</td><td>Static/dynamic web content</td></tr>
+        </table>
+        <div class="alert alert-tip">✅ Near-instant multi-region failover = Global Accelerator. Cache content globally = CloudFront.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== SECURITY ===================== -->
+<div id="security" class="content">
+  <p class="section-title">Security Services</p>
+  <p class="section-sub">IAM, KMS, GuardDuty, WAF, Shield, Security Hub, Organizations</p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f8d7da">
+        <div class="service-icon" style="background:#dc3545">🔐</div>
+        <div><div class="service-title">IAM</div><div class="service-subtitle">Identity and Access Management</div></div>
+      </div>
+      <div class="service-body">
+        <ul class="bullet-list">
+          <li>IAM Roles: temporary credentials for services/users</li>
+          <li>Permission Boundaries: max permissions cap for a role/user</li>
+          <li>SCPs (via Organizations): max permissions for entire account</li>
+          <li>IAM Identity Center (SSO): SSO across multiple accounts + AD integration</li>
+          <li>Amazon Cognito: app user authentication, not AWS account access</li>
+        </ul>
+        <hr class="divider"/>
+        <strong style="font-size:13px">Policy Evaluation Order:</strong>
+        <div class="code-block">
+Explicit Deny → SCP → Permission Boundary
+→ Resource Policy → Identity Policy → Allow
+        </div>
+        <div class="alert alert-tip">✅ Multiple AWS accounts SSO + Active Directory → IAM Identity Center (AWS SSO). CloudFormation roles never admin → Permission Boundaries. Account-wide restrict → SCPs.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#fff3cd">
+        <div class="service-icon" style="background:#856404">🛡️</div>
+        <div><div class="service-title">Threat Detection & Protection</div><div class="service-subtitle">GuardDuty, Inspector, Macie, WAF, Shield</div></div>
+      </div>
+      <div class="service-body">
+        <table class="compare-table">
+          <tr><th>Service</th><th>What it Does</th></tr>
+          <tr><td>GuardDuty</td><td>Threat detection: compromised creds, unusual API calls, malicious IPs (ML-based)</td></tr>
+          <tr><td>Inspector</td><td>EC2/Lambda vulnerability assessment, CVE scanning</td></tr>
+          <tr><td>Macie</td><td>Sensitive data (PII) discovery in S3</td></tr>
+          <tr><td>WAF</td><td>Block SQL injection, XSS, custom rules at Layer 7</td></tr>
+          <tr><td>Shield Standard</td><td>Free DDoS protection (always on)</td></tr>
+          <tr><td>Shield Advanced</td><td>Enhanced DDoS + 24/7 DRT team, cost protection</td></tr>
+          <tr><td>Security Hub</td><td>Central aggregation of all security findings</td></tr>
+          <tr><td>Detective</td><td>Deep forensic investigation of security events</td></tr>
+        </table>
+        <div class="alert alert-tip">✅ SQL injection/XSS protection → WAF. DDoS protection → Shield. Compromised credentials/malicious activity → GuardDuty. Central security view → Security Hub.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0fff4">
+        <div class="service-icon" style="background:#28a745">🔑</div>
+        <div><div class="service-title">KMS & Secrets Manager</div><div class="service-subtitle">Key Management & Secrets</div></div>
+      </div>
+      <div class="service-body">
+        <table class="compare-table">
+          <tr><th>Service</th><th>Use Case</th></tr>
+          <tr><td>AWS KMS</td><td>Create/manage encryption keys, integrate with AWS services</td></tr>
+          <tr><td>AWS Secrets Manager</td><td>Store/rotate DB passwords, API keys, secrets</td></tr>
+          <tr><td>AWS Systems Manager Parameter Store</td><td>Config values, plain text or encrypted (cheaper)</td></tr>
+          <tr><td>AWS Certificate Manager (ACM)</td><td>Free SSL/TLS certs for ALB, CloudFront</td></tr>
+        </table>
+        <div class="alert alert-tip">✅ Auto-rotate DB passwords → Secrets Manager. Encryption keys for S3/EBS/RDS → KMS. Free HTTPS cert for ALB/CloudFront → ACM.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0f8ff">
+        <div class="service-icon" style="background:#0073bb">🏢</div>
+        <div><div class="service-title">AWS Organizations</div><div class="service-subtitle">Multi-Account Management</div></div>
+      </div>
+      <div class="service-body">
+        <ul class="bullet-list">
+          <li>SCPs: restrict what accounts can do (applied to OUs)</li>
+          <li>Consolidated Billing: single bill for all accounts</li>
+          <li>Control Tower: set up and govern multi-account AWS environment</li>
+          <li>SCP cannot grant permissions, only restrict</li>
+          <li>Root account: SCP has no effect on management account</li>
+        </ul>
+        <div class="alert alert-warn">⚠️ Prevent ANY user from disabling CloudTrail across all accounts → SCP via Organizations (not IAM policy, which can be overridden by admins).</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== MESSAGING ===================== -->
+<div id="messaging" class="content">
+  <p class="section-title">Messaging & Integration Services</p>
+  <p class="section-sub">SQS, SNS, EventBridge, Kinesis, Step Functions</p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="service-header" style="background:#fff8f0">
+        <div class="service-icon" style="background:#ff9900">📬</div>
+        <div><div class="service-title">Amazon SQS</div><div class="service-subtitle">Simple Queue Service</div></div>
+      </div>
+      <div class="service-body">
+        <table class="compare-table">
+          <tr><th>Type</th><th>Ordering</th><th>Delivery</th><th>Throughput</th></tr>
+          <tr><td>Standard</td><td>Best-effort</td><td>At-least-once</td><td>Unlimited</td></tr>
+          <tr><td>FIFO</td><td>Strict</td><td>Exactly-once</td><td>300/s (3000 with batching)</td></tr>
+        </table>
+        <hr class="divider"/>
+        <ul class="bullet-list">
+          <li>Visibility Timeout: message hidden after consumer reads (default 30s)</li>
+          <li>Dead Letter Queue (DLQ): failed messages after N attempts</li>
+          <li>Long Polling: wait up to 20s for messages (reduces empty responses)</li>
+          <li>Message Retention: 1 min to 14 days (default 4 days)</li>
+          <li>Max Message Size: 256 KB</li>
+        </ul>
+        <div class="alert alert-tip">✅ Exact ordering + once processing → FIFO. Failed messages isolation → DLQ. Decouple microservices → SQS.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0fff4">
+        <div class="service-icon" style="background:#28a745">📢</div>
+        <div><div class="service-title">Amazon SNS</div><div class="service-subtitle">Simple Notification Service — Pub/Sub</div></div>
+      </div>
+      <div class="service-body">
+        <ul class="bullet-list">
+          <li>Pub/Sub: one publisher → many subscribers</li>
+          <li>Push-based (vs SQS pull-based)</li>
+          <li>Fan-out pattern: SNS → multiple SQS queues</li>
+          <li>Subscribers: SQS, Lambda, HTTP, Email, SMS</li>
+          <li>No message persistence (not stored)</li>
+        </ul>
+        <div class="alert alert-tip">✅ One event → multiple services process independently → SNS + SQS fan-out pattern. Each service gets its own SQS queue subscribed to SNS topic.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f0f8ff">
+        <div class="service-icon" style="background:#0073bb">🌊</div>
+        <div><div class="service-title">Amazon Kinesis</div><div class="service-subtitle">Real-Time Data Streaming</div></div>
+      </div>
+      <div class="service-body">
+        <table class="compare-table">
+          <tr><th>Service</th><th>Use Case</th></tr>
+          <tr><td>Data Streams</td><td>Real-time streaming, custom consumers, 7-day retention</td></tr>
+          <tr><td>Data Firehose</td><td>Load streaming data to S3/Redshift/Elasticsearch (no code)</td></tr>
+          <tr><td>Data Analytics</td><td>Real-time SQL on streaming data</td></tr>
+          <tr><td>Video Streams</td><td>Ingest and process video streams</td></tr>
+        </table>
+        <div class="alert alert-tip">✅ 1M IoT records/second + real-time analytics + 7-day retention → Kinesis Data Streams. Just need to load data to S3/Redshift → Kinesis Firehose.</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-header" style="background:#f5f0ff">
+        <div class="service-icon" style="background:#6f42c1">🔄</div>
+        <div><div class="service-title">AWS Step Functions</div><div class="service-subtitle">Serverless Workflow Orchestration</div></div>
+      </div>
+      <div class="service-body">
+        <ul class="bullet-list">
+          <li>Visual workflow with state machines</li>
+          <li>Built-in error handling, retry, and timeout</li>
+          <li>Saga pattern for distributed transactions</li>
+          <li>Express workflows: high volume, short duration (&lt;5 min)</li>
+          <li>Standard workflows: long running (up to 1 year)</li>
+        </ul>
+        <div class="alert alert-tip">✅ Multi-step order processing with retry/compensation → Step Functions. Event routing across services → EventBridge.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== DECISION TREES ===================== -->
+<div id="decision" class="content">
+  <p class="section-title">Decision Trees</p>
+  <p class="section-sub">Use these to quickly choose the right service in exam scenarios</p>
+
+  <div class="decision-tree">
+    <h3>🗄️ Which Database Should I Use?</h3>
+    <div class="dt-item"><div class="dt-condition">Need SQL + ACID + complex joins</div><div class="dt-answer">→ Aurora or RDS</div></div>
+    <div class="dt-item"><div class="dt-condition">Need SQL + high performance OLTP</div><div class="dt-answer">→ Amazon Aurora</div></div>
+    <div class="dt-item"><div class="dt-condition">NoSQL + single-digit ms + millions req/s</div><div class="dt-answer">→ DynamoDB</div></div>
+    <div class="dt-item"><div class="dt-condition">Analytics + complex SQL + petabytes</div><div class="dt-answer">→ Amazon Redshift</div></div>
+    <div class="dt-item"><div class="dt-condition">In-memory caching + session storage</div><div class="dt-answer">→ ElastiCache (Redis)</div></div>
+    <div class="dt-item"><div class="dt-condition">MongoDB compatible</div><div class="dt-answer">→ Amazon DocumentDB</div></div>
+    <div class="dt-item"><div class="dt-condition">Graph relationships</div><div class="dt-answer">→ Amazon Neptune</div></div>
+    <div class="dt-item"><div class="dt-condition">Time-series data (IoT metrics)</div><div class="dt-answer">→ Amazon Timestream</div></div>
+    <div class="dt-item"><div class="dt-condition">Ledger / immutable transaction log</div><div class="dt-answer">→ Amazon QLDB</div></div>
+  </div>
+
+  <div class="decision-tree">
+    <h3>💾 Which Storage Should I Use?</h3>
+    <div class="dt-item"><div class="dt-condition">Shared file system, multiple EC2 (Linux)</div><div class="dt-answer">→ Amazon EFS</div></div>
+    <div class="dt-item"><div class="dt-condition">Shared file system, Windows SMB</div><div class="dt-answer">→ FSx for Windows</div></div>
+    <div class="dt-item"><div class="dt-condition">ML/HPC high throughput + S3 integration</div><div class="dt-answer">→ FSx for Lustre</div></div>
+    <div class="dt-item"><div class="dt-condition">Single EC2 block storage</div><div class="dt-answer">→ EBS</div></div>
+    <div class="dt-item"><div class="dt-condition">Object storage, static website</div><div class="dt-answer">→ S3</div></div>
+    <div class="dt-item"><div class="dt-condition">Rarely accessed archives, millisecond retrieval</div><div class="dt-answer">→ S3 Glacier Instant Retrieval</div></div>
+    <div class="dt-item"><div class="dt-condition">7-10 year archives, hours retrieval OK</div><div class="dt-answer">→ S3 Glacier Deep Archive</div></div>
+    <div class="dt-item"><div class="dt-condition">Hybrid on-premises NFS to AWS</div><div class="dt-answer">→ Storage Gateway (File)</div></div>
+    <div class="dt-item"><div class="dt-condition">Transfer 50TB+ with slow/shared internet</div><div class="dt-answer">→ AWS Snowball Edge</div></div>
+  </div>
+
+  <div class="decision-tree">
+    <h3>🌐 Which Networking Service?</h3>
+    <div class="dt-item"><div class="dt-condition">Private subnet needs internet access</div><div class="dt-answer">→ NAT Gateway (in public subnet)</div></div>
+    <div class="dt-item"><div class="dt-condition">EC2 to S3 — reduce data transfer cost</div><div class="dt-answer">→ VPC Gateway Endpoint (free)</div></div>
+    <div class="dt-item"><div class="dt-condition">Cache web content globally</div><div class="dt-answer">→ CloudFront</div></div>
+    <div class="dt-item"><div class="dt-condition">Instant multi-region failover (no DNS TTL)</div><div class="dt-answer">→ AWS Global Accelerator</div></div>
+    <div class="dt-item"><div class="dt-condition">Custom domain + HTTPS for ALB/CloudFront</div><div class="dt-answer">→ Route 53 + ACM</div></div>
+    <div class="dt-item"><div class="dt-condition">Connect multiple VPCs + on-premises</div><div class="dt-answer">→ Transit Gateway</div></div>
+    <div class="dt-item"><div class="dt-condition">Private dedicated line to AWS</div><div class="dt-answer">→ AWS Direct Connect</div></div>
+    <div class="dt-item"><div class="dt-condition">Low latency between EC2 nodes (HPC)</div><div class="dt-answer">→ Cluster Placement Group + ENA</div></div>
+  </div>
+
+  <div class="decision-tree">
+    <h3>🔐 Which Security Service?</h3>
+    <div class="dt-item"><div class="dt-condition">Block SQL injection / XSS on web app</div><div class="dt-answer">→ AWS WAF</div></div>
+    <div class="dt-item"><div class="dt-condition">Detect compromised IAM / unusual API calls</div><div class="dt-answer">→ Amazon GuardDuty</div></div>
+    <div class="dt-item"><div class="dt-condition">EC2 vulnerability scanning</div><div class="dt-answer">→ Amazon Inspector</div></div>
+    <div class="dt-item"><div class="dt-condition">Find PII / sensitive data in S3</div><div class="dt-answer">→ Amazon Macie</div></div>
+    <div class="dt-item"><div class="dt-condition">Central security findings dashboard</div><div class="dt-answer">→ AWS Security Hub</div></div>
+    <div class="dt-item"><div class="dt-condition">DDoS protection</div><div class="dt-answer">→ AWS Shield (Standard=free, Advanced=paid)</div></div>
+    <div class="dt-item"><div class="dt-condition">SSO across multiple AWS accounts</div><div class="dt-answer">→ IAM Identity Center (AWS SSO)</div></div>
+    <div class="dt-item"><div class="dt-condition">Prevent any user from being admin (cross-account)</div><div class="dt-answer">→ SCPs via AWS Organizations</div></div>
+    <div class="dt-item"><div class="dt-condition">Auto-rotate database passwords</div><div class="dt-answer">→ AWS Secrets Manager</div></div>
+  </div>
+
+  <div class="decision-tree">
+    <h3>💰 Cost Optimization Decision Tree</h3>
+    <div class="dt-item"><div class="dt-condition">EC2 — fault tolerant, interruptible workload</div><div class="dt-answer">→ Spot Instances (up to 90% off)</div></div>
+    <div class="dt-item"><div class="dt-condition">EC2 — 24/7 for 3 years</div><div class="dt-answer">→ Reserved 3yr All Upfront (72% off)</div></div>
+    <div class="dt-item"><div class="dt-condition">EC2 — business hours only</div><div class="dt-answer">→ Instance Scheduler (start/stop)</div></div>
+    <div class="dt-item"><div class="dt-condition">S3 — unknown access pattern</div><div class="dt-answer">→ S3 Intelligent-Tiering</div></div>
+    <div class="dt-item"><div class="dt-condition">S3 — infrequent + need instant retrieval</div><div class="dt-answer">→ S3 Standard-IA or Glacier Instant</div></div>
+    <div class="dt-item"><div class="dt-condition">Find unused resources + rightsizing tips</div><div class="dt-answer">→ AWS Trusted Advisor</div></div>
+    <div class="dt-item"><div class="dt-condition">EC2 to S3 high transfer costs</div><div class="dt-answer">→ VPC Gateway Endpoint (free)</div></div>
+    <div class="dt-item"><div class="dt-condition">Intermittent analytics — don't want idle cluster</div><div class="dt-answer">→ Amazon Athena (pay per query)</div></div>
+  </div>
+</div>
+
+<!-- ===================== CHEAT SHEET ===================== -->
+<div id="cheatsheet" class="content">
+  <p class="section-title">Quick Reference Cheat Sheet</p>
+  <p class="section-sub">Numbers, limits, and key facts to memorize for the exam</p>
+
+  <div class="cheat-grid">
+
+    <div class="cheat-card">
+      <h4>🪣 S3 Key Numbers</h4>
+      <div class="cheat-item"><span class="cheat-key">Max object size</span><span class="cheat-val">5 TB</span></div>
+      <div class="cheat-item"><span class="cheat-key">Multipart upload required</span><span class="cheat-val">&gt;5 GB</span></div>
+      <div class="cheat-item"><span class="cheat-key">Versioning effect</span><span class="cheat-val">All or nothing per bucket</span></div>
+      <div class="cheat-item"><span class="cheat-key">Pre-signed URL max TTL</span><span class="cheat-val">7 days (STS: 1hr default)</span></div>
+      <div class="cheat-item"><span class="cheat-key">Replication</span><span class="cheat-val">Requires versioning enabled</span></div>
+      <div class="cheat-item"><span class="cheat-key">Lifecycle min IA transition</span><span class="cheat-val">30 days from Standard</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <h4>🛢️ RDS / Aurora</h4>
+      <div class="cheat-item"><span class="cheat-key">RDS Read Replicas max</span><span class="cheat-val">5</span></div>
+      <div class="cheat-item"><span class="cheat-key">Aurora Read Replicas max</span><span class="cheat-val">15</span></div>
+      <div class="cheat-item"><span class="cheat-key">RDS Multi-AZ failover</span><span class="cheat-val">60–120 seconds</span></div>
+      <div class="cheat-item"><span class="cheat-key">RDS backup retention max</span><span class="cheat-val">35 days</span></div>
+      <div class="cheat-item"><span class="cheat-key">Aurora storage max</span><span class="cheat-val">128 TB auto-scaling</span></div>
+      <div class="cheat-item"><span class="cheat-key">Aurora faster than MySQL</span><span class="cheat-val">5x</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <h4>⚡ DynamoDB</h4>
+      <div class="cheat-item"><span class="cheat-key">PITR retention</span><span class="cheat-val">35 days</span></div>
+      <div class="cheat-item"><span class="cheat-key">Max item size</span><span class="cheat-val">400 KB</span></div>
+      <div class="cheat-item"><span class="cheat-key">DAX benefit</span><span class="cheat-val">Microsecond reads (vs ms)</span></div>
+      <div class="cheat-item"><span class="cheat-key">Global Tables replication</span><span class="cheat-val">Multi-region, active-active</span></div>
+      <div class="cheat-item"><span class="cheat-key">Streams retention</span><span class="cheat-val">24 hours</span></div>
+      <div class="cheat-item"><span class="cheat-key">Hot partition fix</span><span class="cheat-val">Write sharding (random suffix)</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <h4>📬 SQS Key Numbers</h4>
+      <div class="cheat-item"><span class="cheat-key">Max message size</span><span class="cheat-val">256 KB</span></div>
+      <div class="cheat-item"><span class="cheat-key">Max retention period</span><span class="cheat-val">14 days</span></div>
+      <div class="cheat-item"><span class="cheat-key">Default visibility timeout</span><span class="cheat-val">30 seconds</span></div>
+      <div class="cheat-item"><span class="cheat-key">Max visibility timeout</span><span class="cheat-val">12 hours</span></div>
+      <div class="cheat-item"><span class="cheat-key">Long polling max wait</span><span class="cheat-val">20 seconds</span></div>
+      <div class="cheat-item"><span class="cheat-key">FIFO throughput (batching)</span><span class="cheat-val">3,000 msg/s</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <h4>💻 Lambda Limits</h4>
+      <div class="cheat-item"><span class="cheat-key">Max execution timeout</span><span class="cheat-val">15 minutes</span></div>
+      <div class="cheat-item"><span class="cheat-key">Max memory</span><span class="cheat-val">10,240 MB (10 GB)</span></div>
+      <div class="cheat-item"><span class="cheat-key">Max deployment package</span><span class="cheat-val">50 MB (250 MB unzipped)</span></div>
+      <div class="cheat-item"><span class="cheat-key">Concurrent executions (default)</span><span class="cheat-val">1,000 per region</span></div>
+      <div class="cheat-item"><span class="cheat-key">Cold start fix</span><span class="cheat-val">Provisioned Concurrency</span></div>
+      <div class="cheat-item"><span class="cheat-key">/tmp storage</span><span class="cheat-val">512 MB – 10 GB</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <h4>🌐 VPC / Networking</h4>
+      <div class="cheat-item"><span class="cheat-key">Max VPCs per region</span><span class="cheat-val">5 (soft limit)</span></div>
+      <div class="cheat-item"><span class="cheat-key">Max subnets per VPC</span><span class="cheat-val">200</span></div>
+      <div class="cheat-item"><span class="cheat-key">Security Groups: stateful?</span><span class="cheat-val">Yes (return traffic auto-allowed)</span></div>
+      <div class="cheat-item"><span class="cheat-key">NACLs: stateful?</span><span class="cheat-val">No (must allow both directions)</span></div>
+      <div class="cheat-item"><span class="cheat-key">Gateway Endpoint services</span><span class="cheat-val">S3 and DynamoDB only</span></div>
+      <div class="cheat-item"><span class="cheat-key">NAT Gateway placement</span><span class="cheat-val">Public subnet only</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <h4>🔐 Security Quick Facts</h4>
+      <div class="cheat-item"><span class="cheat-key">CloudTrail retention</span><span class="cheat-val">90 days (extend via S3)</span></div>
+      <div class="cheat-item"><span class="cheat-key">GuardDuty data sources</span><span class="cheat-val">CloudTrail, VPC Flow, DNS</span></div>
+      <div class="cheat-item"><span class="cheat-key">SCP effect on root account</span><span class="cheat-val">No effect on management account</span></div>
+      <div class="cheat-item"><span class="cheat-key">KMS key rotation</span><span class="cheat-val">Annual (customer managed)</span></div>
+      <div class="cheat-item"><span class="cheat-key">Object Lock modes</span><span class="cheat-val">Governance (admin override) / Compliance (no override)</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <h4>🏗️ DR Strategies (RTO/RPO)</h4>
+      <div class="cheat-item"><span class="cheat-key">Backup & Restore</span><span class="cheat-val">RTO: hours | RPO: hours</span></div>
+      <div class="cheat-item"><span class="cheat-key">Pilot Light</span><span class="cheat-val">RTO: tens of minutes</span></div>
+      <div class="cheat-item"><span class="cheat-key">Warm Standby</span><span class="cheat-val">RTO: minutes</span></div>
+      <div class="cheat-item"><span class="cheat-key">Multi-Site Active/Active</span><span class="cheat-val">RTO: real-time (seconds)</span></div>
+      <div class="cheat-item"><span class="cheat-key">Cost order (cheapest first)</span><span class="cheat-val">Backup → Pilot → Warm → Multi-Site</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== EXAM SCENARIOS ===================== -->
+<div id="scenarios" class="content">
+  <p class="section-title">Common Exam Scenario Patterns</p>
+  <p class="section-sub">Recognize these keyword patterns and know the answer instantly</p>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "fault-tolerant" + "interruptible" + "batch" + "cheapest"</div>
+    <div class="scenario-a">→ <strong>Spot Instances.</strong> Up to 90% savings. Only use when workload can be interrupted and restarted.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "multiple EC2 instances need access to same files" + "Linux"</div>
+    <div class="scenario-a">→ <strong>Amazon EFS (NFS).</strong> EBS can only attach to one EC2. EFS supports concurrent multi-instance access across AZs.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "session data" + "stateless" + "multiple AZs"</div>
+    <div class="scenario-a">→ <strong>ElastiCache Redis with Multi-AZ.</strong> Externalizes sessions, allows any instance to serve any user, enables true stateless scaling.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "one event → multiple services process independently"</div>
+    <div class="scenario-a">→ <strong>SNS + SQS Fan-out pattern.</strong> SNS topic → multiple SQS queues. Each service has own queue and processes at own pace.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "ordered processing" + "exactly once" + "messages"</div>
+    <div class="scenario-a">→ <strong>SQS FIFO Queue.</strong> Standard queue = at-least-once, best-effort ordering. FIFO = strict ordering + exactly-once.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "real-time" + "millions of records per second" + "streaming"</div>
+    <div class="scenario-a">→ <strong>Amazon Kinesis Data Streams.</strong> Designed for high-volume streaming. SQS is not for streaming analytics at this scale.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "S3 data access" + "without making bucket public" + "temporary"</div>
+    <div class="scenario-a">→ <strong>S3 Pre-signed URLs.</strong> Time-limited access to specific objects. Expires after specified duration.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "prevent" + "SQL injection" + "XSS" + "web application"</div>
+    <div class="scenario-a">→ <strong>AWS WAF.</strong> Layer 7 protection. Shield is for DDoS. GuardDuty is for threat detection, not blocking.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "global users" + "low latency" + "static content" + "HTTPS"</div>
+    <div class="scenario-a">→ <strong>CloudFront + S3 + ACM + Route 53.</strong> CDN caches at edge locations globally. ACM provides free SSL cert.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "instant failover" + "multi-region" + "no DNS TTL delay"</div>
+    <div class="scenario-a">→ <strong>AWS Global Accelerator.</strong> Route 53 failover has TTL delay. Global Accelerator failover is seconds, no DNS dependency.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "EC2 to S3 traffic costs high" + "same region"</div>
+    <div class="scenario-a">→ <strong>VPC Gateway Endpoint for S3.</strong> Traffic stays on AWS private network. Gateway Endpoints are FREE (unlike Interface Endpoints).</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "accidentally deleted" + "restore to specific time" + "DynamoDB"</div>
+    <div class="scenario-a">→ <strong>DynamoDB PITR (Point-in-Time Recovery).</strong> Restore to any second within 35 days. Creates a new table.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "prevent any admin from disabling CloudTrail" + "all accounts"</div>
+    <div class="scenario-a">→ <strong>S3 Object Lock (Compliance mode) + AWS Organizations SCP.</strong> SCP denies cloudtrail:StopLogging across all accounts. Object Lock protects log files.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "multi-step workflow" + "error handling" + "retry" + "compensation"</div>
+    <div class="scenario-a">→ <strong>AWS Step Functions.</strong> Built-in retry, error handling, visual monitoring, Saga pattern for distributed transactions.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "data warehouse" + "query S3 directly" + "without loading"</div>
+    <div class="scenario-a">→ <strong>Amazon Redshift Spectrum</strong> (if already using Redshift) or <strong>Amazon Athena</strong> (serverless, pay per query, no cluster needed).</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "cold start" + "Lambda" + "latency issue"</div>
+    <div class="scenario-a">→ <strong>Lambda Provisioned Concurrency.</strong> Pre-warms Lambda instances. Eliminates cold start. Reserved Concurrency limits, not eliminates, cold starts.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "transfer 50TB" + "shared internet" + "slowest / most expensive"</div>
+    <div class="scenario-a">→ <strong>AWS Snowball Edge.</strong> Physical device. For 50TB over 1Gbps shared internet, Snowball is faster and doesn't impact business operations.</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-q">🔑 Keyword: "RDS read performance" + "80% reads" + "cost-effective"</div>
+    <div class="scenario-a">→ <strong>RDS Read Replicas.</strong> Offload read traffic. Multi-AZ does NOT improve read performance (standby is not readable in RDS). Aurora replicas ARE readable.</div>
+  </div>
+
+  <div class="alert alert-warn" style="margin-top:20px">
+    ⚠️ <strong>Common Traps:</strong> Multi-AZ ≠ Read Scaling. Read Replicas ≠ HA. Spot = interruptible only. Global Accelerator ≠ CloudFront. SSE-S3 ≠ customer-managed keys. SCP has no effect on management account root.
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
